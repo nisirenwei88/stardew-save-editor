@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星露谷物语存档编辑器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232f7d4a'/%3E%3Ccircle cx='8' cy='9' r='3.2' fill='%2377b255'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="parallax" id="parallax" aria-hidden="true">
+    <img class="sticker" data-depth="0.05" src="img/stickers/sunflower.png" alt="" style="--x:8%; --y:8%; --s:0.95; --r:-12deg;">
+    <img class="sticker" data-depth="0.09" src="img/stickers/strawberry.png" alt="" style="--x:86%; --y:6%; --s:0.85; --r:14deg;">
+    <img class="sticker" data-depth="0.07" src="img/stickers/daffodil.png" alt="" style="--x:78%; --y:18%; --s:0.7; --r:-8deg;">
+    <img class="sticker" data-depth="0.11" src="img/stickers/parsnip.png" alt="" style="--x:6%; --y:28%; --s:0.8; --r:10deg;">
+    <img class="sticker" data-depth="0.06" src="img/stickers/diamond.png" alt="" style="--x:90%; --y:34%; --s:0.65; --r:18deg;">
+    <img class="sticker" data-depth="0.12" src="img/stickers/wood.png" alt="" style="--x:4%; --y:48%; --s:0.75; --r:-16deg;">
+    <img class="sticker" data-depth="0.08" src="img/stickers/tulip.png" alt="" style="--x:88%; --y:52%; --s:0.72; --r:8deg;">
+    <img class="sticker" data-depth="0.10" src="img/stickers/melon.png" alt="" style="--x:7%; --y:68%; --s:0.78; --r:12deg;">
+    <img class="sticker" data-depth="0.055" src="img/stickers/fairyrose.png" alt="" style="--x:84%; --y:70%; --s:0.68; --r:-14deg;">
+    <img class="sticker" data-depth="0.115" src="img/stickers/starfruit.png" alt="" style="--x:10%; --y:86%; --s:0.7; --r:6deg;">
+    <img class="sticker" data-depth="0.095" src="img/stickers/prismatic.png" alt="" style="--x:82%; --y:88%; --s:0.62; --r:-10deg;">
+    <img class="sticker" data-depth="0.13" src="img/stickers/grape.png" alt="" style="--x:92%; --y:42%; --s:0.58; --r:20deg;">
+  </div>
+
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">星露谷物语 · iOS</p>
+      <h1>星露谷物语存档编辑器</h1>
+      <p>在这台设备上查看和修改 iOS 存档。文件不会离开浏览器，<br class="hero-br">也不需要登录。</p>
+    </header>
+
+    <section class="card" id="howto">
+      <h2>怎么用</h2>
+      <ol class="steps">
+        <li>从 iPhone 的「文件」里取出存档。</li>
+        <li>在本页打开它，修改金钱、技能和背包。</li>
+        <li>下载后用原来的文件名放回原来的文件夹。先备份。</li>
+      </ol>
+      <details>
+        <summary>从 iPhone 取出并存回</summary>
+        <p>星露谷物语官方维基「Saves」页写明：存档是纯文本 XML，不是压缩包。iOS 13 及更新系统可以这样找到：</p>
+        <ol class="steps">
+          <li>打开「文件」。</li>
+          <li>iPhone 点右下角「浏览」。iPad 如果没看到侧栏，先点左上角按钮。</li>
+          <li>在「位置」里点「我的 iPhone」或「我的 iPad」。</li>
+          <li>打开「Stardew Valley」。每个类似「名字_数字」的子文件夹是一个存档。</li>
+          <li>文件夹里有两个加载时都需要的文件：与文件夹同名、通常没有扩展名的主存档，以及 SaveGameInfo。</li>
+        </ol>
+        <p>iOS 12 或更早不能直接在「文件」里打开。维基写的是用数据线连到电脑：Mac 用「访达」，Windows 用 iTunes（macOS 10.14 及更早也用 iTunes）。点设备图标，左侧选「文件共享」，再点「Stardew Valley」。要拖动每一个存档文件夹，不能把整个存档目录一次性拖进去，拷回后点同步。</p>
+        <p>放回去时，下载文件的名字应与你上传的那个文件相同。用它替换文件夹里的同名文件。如果系统存成了带「 2」的副本，删掉旧文件，再把新文件改成原来的名字。文件夹名字必须和主存档文件名一致。</p>
+        <p>主存档决定进入游戏后的金钱、背包和农场。SaveGameInfo 决定读档列表上的预览。两个都要留着。维基「撤销上一次存档」里，iOS 备份后缀是 _SVBAK，紧急存档后缀是 _SVEMERG。另一页「Mobile Saves」还提到更早的 EMERGENCY_SAVE 标记和 _old 备份，不同版本的备份文件名不完全一样。不要把编辑结果存成备份名，除非你就是想替换那份备份。</p>
+        <p>「文件」App 在覆盖同名文件时弹出什么提示，维基没有逐步写明，不同 iOS 版本可能不一样。</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>打开存档</h2>
+      <p>可以选择主存档和 SaveGameInfo。没有扩展名的文件也能选。</p>
+      <label class="file-btn">选择存档文件
+        <input id="file-input" type="file" multiple>
+      </label>
+      <p id="file-status" class="meta hidden"></p>
+      <p id="file-error" class="error hidden" role="alert"></p>
+    </section>
+
+    <section id="editor" class="hidden"></section>
+    <footer>这是一个静态网页。不需要账号，也不会把存档发到服务器。</footer>
+  </div>
+  <script src="js/catalog.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/xml.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/parallax.js"></script>
+</body>
+</html>
