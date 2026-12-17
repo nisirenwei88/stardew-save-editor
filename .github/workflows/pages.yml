@@ -1,0 +1,62 @@
+name: Restore images and deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore PNG images from base64
+        run: |
+          set -euo pipefail
+          find img -name '*.png.b64' | while read -r f; do
+            base64 -d "$f" > "${f%.b64}"
+          done
+          file img/items.png img/stickers/*.png | grep -v 'PNG image data' && exit 1 || true
+          echo "PNG count: $(find img -name '*.png' | wc -l)"
+
+      - name: Commit restored PNG images
+        run: |
+          if ls img/*.b64 img/stickers/*.b64 >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git rm -q --cached img/stickers/egg.png || true
+            find img -name '*.png.b64' -delete
+            git add -A img
+            git commit -m "Restore PNG images from base64" || true
+            git push || echo "commit push failed"
+          fi
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude .git --exclude .github --exclude _site --exclude '*.b64' ./ _site/
+          ls -la _site _site/img
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
